@@ -119,15 +119,15 @@
 
 == Weyl Tensor
 Let $(M,g)$ be a Riemannian manifold with curvature tensor $R$, $ 
-  (A dot.circle B)_(i j k l)=A_(i l) B_(j k)+A_(j k)B_(i l)-A_(i k)B_(j l)-A_(j l)B_(i k)
+  (A dot.o B)_(i j k l)=A_(i l) B_(j k)+A_(j k)B_(i l)-A_(i k)B_(j l)-A_(j l)B_(i k)
 . $ Define $
-  W=R-1/(n-2)(Ric-S/n g)dot.circle g-S/(2n(n-1))g dot.circle g
+  W=R-1/(n-2)(Ric-S/n g)dot.o g-S/(2n(n-1))g dot.o g
 , $ #ie $
   W_(i j k l)=R_(i j k l)&-1/(n-2)(g_(i l)R_(j k)+g_(j k)R_(i l)-g_(i k)R_(j l)-g_(j l)R_(i k)) \
   &+S/((n-1)(n-2)) (g_(i l)g_(j k)-g_(i k)g_(j l))
 . $ The decomposition is orthogonal in the sense of $
   abs(R)^2:=R_(i j k l)R^(i j k l)
-  =abs(W)^2+abs(1/(n-2)(Ric-S/n g)dot.circle g)^2+abs(S/(2n(n-1))g dot.circle g)^2
+  =abs(W)^2+abs(1/(n-2)(Ric-S/n g)dot.o g)^2+abs(S/(2n(n-1))g dot.o g)^2
 . $ $W$ has the same symmetry and Bianchi identities as $R$, while $W$ is totally trace free, #ie
 $g^(i l)R_(i j k l)=0$.
 #theorem[
@@ -494,3 +494,25 @@ Setup: Equations from variation of functional $
 #proof[
   Consider $norm(nd u+lambda (x u)\/r^2)_(L^2)^2>=0$ for $u in C_0^oo (RR^n\\{0})$. Then approximate.
 ]
+
+$
+  a_1=0, a_2=0, a_3=1, a_4=1, a_5=5/3
+. $ 
+
+$
+  a_n=1+2 dot.c (a_1+dots.c+a_(n-2))/(n-2)
+. $ 
+
+$
+  (n-2)a_(n)=(n-3)a_(n-1)+2a_(n-2)+1
+. $ 
+
+$ c_n=a_n/n $
+
+$
+  n(n-2) c_n=(n-1)(n-3) c_(n-1)+2(n-2)c_(n-2)+1
+. $ 
+
+$
+  n(n-2)(c_n-c_(n-1))=1+c_(n-1)-2(n-2)(c_(n-1)-c_(n-2))
+. $ 

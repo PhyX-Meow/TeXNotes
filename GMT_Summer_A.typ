@@ -341,9 +341,10 @@ $
 #theorem(name:"AK compactness")[
   Let ${T_i}_(i>=0)cc NN_k (RR^n)$, rectifiable, with $
     MM(T_i)+MM(pt T_i)<oo,quad theta_(T_j)>=c quad "uniformly on compact,"
-  $ then there exists a subsequence $T_i->T in cal(R)_k (RR^n)$ with
+  $ then there exists a subsequence $T_i->T in NN_k (RR^n)$ with
   $theta_T>=c$.
 ]
+See Ambrosio-Kirchheim, _Currents in metric spaces_, 2000.
 #proposition[
   Take $S$ a $k$-dim smooth submanifold and $S'$ $h$-dim submanifold where 
   $k+h>=n$. Then if $S$ intersects $S'$ transversally, then $S inter S'$
