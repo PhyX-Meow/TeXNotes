@@ -338,13 +338,14 @@ $
   $ then there exists a subsequence $T_i->T in cal(I)_k (RR^n)$.
   Note that $MM$ is lower semi-continuous so $MM(T)<=liminf_(i->oo)MM(T_i)$.
 ]
-#theorem(name:"AK compactness")[
-  Let ${T_i}_(i>=0)cc NN_k (RR^n)$, rectifiable, with $
+#theorem[
+  Let ${T_i}_(i>=0)cc cal(R)_k (RR^n)$, rectifiable, with $
     MM(T_i)+MM(pt T_i)<oo,quad theta_(T_j)>=c quad "uniformly on compact,"
-  $ then there exists a subsequence $T_i->T in NN_k (RR^n)$ with
+  $ then there exists a subsequence $T_i->T in cal(R)_k (RR^n)$ with
   $theta_T>=c$.
 ]
-See Ambrosio-Kirchheim, _Currents in metric spaces_, 2000.
+Also see Ambrosio-Kirchheim, _Currents in metric spaces_ (2000), for compactness theorem for normal 
+currents.
 #proposition[
   Take $S$ a $k$-dim smooth submanifold and $S'$ $h$-dim submanifold where 
   $k+h>=n$. Then if $S$ intersects $S'$ transversally, then $S inter S'$
