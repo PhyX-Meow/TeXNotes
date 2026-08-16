@@ -472,6 +472,18 @@ $ on ${abs(II)!=0}$.
 ]
 - #text(blue)[Do stable surfaces limit to stable surface?]
 
+== Huisken monotonicity.
+Let $cal(M) cc I_t times RR_x^(n+1)$ be a smooth MCF, $M_(t_0)=cal(M)sect {t=t_0}$, let the Gaussian
+weight at $(x_0,t_0)$ be $
+  Phi_(x_0,t_0)(x,t)=1/(4pi(t_0-t))^(n/2)e^(-abs(x-x_0)^2/(4(t_0-t)))
+. $ Then we have $
+  dv(,t)int_(M_t)u Phi dd(mu_t)&=int_(M_t) (square u)Phi dd(mu_t)-int_(M_t) u square^* Phi dd(mu_t) \
+  &=int_(M_t)(square u) Phi dd(mu_t)-int_(M_t)abs(H-(x-x_0)^perp/(2(t-t_0)))^2 u Phi dd(mu_t)
+. $ Where $dot(u)=pt_tau u:=pt_t u+nd_H u$, $square=pt_tau-lap$, $square^*=-pt_tau-lap+abs(H)^2$.
+Note that the Laplacian is the one on $M_t$, we have $
+  lap u=lap_(RR^(n+1))u-pt_(nu)^2 u+nd_H u
+. $ 
+
 #pagebreak()
 = II. Analysis
 == Yau's gradient estimate
@@ -494,25 +506,3 @@ Setup: Equations from variation of functional $
 #proof[
   Consider $norm(nd u+lambda (x u)\/r^2)_(L^2)^2>=0$ for $u in C_0^oo (RR^n\\{0})$. Then approximate.
 ]
-
-$
-  a_1=0, a_2=0, a_3=1, a_4=1, a_5=5/3
-. $ 
-
-$
-  a_n=1+2 dot.c (a_1+dots.c+a_(n-2))/(n-2)
-. $ 
-
-$
-  (n-2)a_(n)=(n-3)a_(n-1)+2a_(n-2)+1
-. $ 
-
-$ c_n=a_n/n $
-
-$
-  n(n-2) c_n=(n-1)(n-3) c_(n-1)+2(n-2)c_(n-2)+1
-. $ 
-
-$
-  n(n-2)(c_n-c_(n-1))=1+c_(n-1)-2(n-2)(c_(n-1)-c_(n-2))
-. $ 

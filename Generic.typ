@@ -1,6 +1,6 @@
 #import "@phyxmeow/preamble:1.0.0": *
 #show: preamble.with(
-  font: "cambria",
+  font: "concrete",
   numbering: "1.1.",
 )
 #show heading: it => {counter(math.equation).update(0); it} 
@@ -111,15 +111,13 @@ $Phi_(x_0,t_0)(x,t)=Phi(x-x_0,t-t_0)$. If $M_t$ is a MCF, and $u$ is $C^2$, then
     int_(M_t)(x dot.c H)/(2t) u Phi
     =int_(M_t)(-n/(2t)-abs(x)^2/(4t^2)+abs(x^perp)^2/(4t^2)) u Phi
     -1/(2t)lr((x dot.c nd u-bold(n)dot.c x nd_(bold(n))u),size:#150%)Phi
-  . $ Then $
+  . $ Then (Note $dot(u)=pt_t u+nd_H u$), $
     &#hide[=]dv(,t)int_(M_t)u Phi dd(sigma_t)-int_(M_t)(dot(u)-lap u)Phi dd(sigma_t) \
-    &=int_(M_t)u dot(Phi)+(lap u)Phi+nd_H (u Phi)-abs(H)^2 u Phi dd(sigma_t) \
-    &=int_(M_t)(-abs(H)^2-n/(2t)-abs(x)^2/(4t^2)+(x dot.c H)/(2t))u Phi
-    +(lap u)Phi+(nd_H u)Phi dd(sigma_t) \
+    &=int_(M_t)u dot(Phi)+(lap u)Phi+u nd_H Phi-abs(H)^2 u Phi dd(sigma_t) \
+    &=int_(M_t)(-abs(H)^2-n/(2t)-abs(x)^2/(4t^2)+(x dot.c H)/(2t))u Phi+(lap u)Phi dd(sigma_t) \
     &=int_(M_t)-abs(H-x^perp/(2t))^2+(1/(2t)x dot.c nd u-(bold(n)dot.c x)/(2t)
-    nd_bold(n)u)Phi+(lap u)Phi+(nd_H u) Phi dd(sigma_t) \
-    &=int_(M_t)-abs(H-x^perp/(2t))^2+(1/(2t)x dot.c nd u-(bold(n)dot.c x)/(2t)
-    nd_bold(n)u)Phi+(lap u)Phi-div_g ((nd u)Phi) dd(sigma_t) \
+    nd_bold(n)u)Phi+(lap u)Phi dd(sigma_t) \
+    &=int_(M_t)-abs(H-x^perp/(2t))^2+nd u dot.c nd^breb Phi-nd^breb u dot.c nd^breb Phi dd(sigma_t) \
     &=int_(M_t)-abs(H-x^perp/(2t))^2 dd(sigma_t)
   . $ 
 ]
