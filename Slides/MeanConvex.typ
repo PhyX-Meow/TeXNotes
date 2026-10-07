@@ -235,7 +235,23 @@ Apply main estimate to that ball, we get $
 Similar results could be obtained for hyperbolic spaces. But the decaying estimate is worse due to 
 a bad term in second variation.
 #theorem(name:"X.")[
-
+  Let $(M^(n+1),g)$ be the hyperbolic space of constant curvature $-1$, $Omega
+  cc M$ be a regular region with at least two boundary components $Sigma_1,
+  Sigma_2$, then $
+    inf H_1+inf H_2<=2n tanh(1/2 d(Sigma_1,Sigma_2))<2n
+  . $ 
+]
+#remark[
+  The "$<=$" here is sharp.
+]
+#theorem(name:"X.")[
+  In the same setting, suppose $Sigma_j$'s are non-compact, let $A_R={R\/3<
+  abs(x)<R}$, then for sufficiently large $R$, $
+    inf_(A_R) H_1+inf_(A_R)H_2<=2n+13n R^(-2/3)
+  . $ 
+]
+#remark[
+  The $2n$ here is sharp.
 ]
 
 == Fun problem
