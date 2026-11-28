@@ -19,14 +19,42 @@ normalized by $G~r^(2-n)$ when $r->0$. Let $b=G^(1/(2-n))$. We have $
   lap b^2&=2n abs(nd b)^2+(2c)/(n-2)|A|^2b^2, \ 
   int_(b=t)abs(nd b)&=t^(n-1)/(n-2)lr(1+c int_(b<t)abs(A)^2b^(2-n)dd(mu_Sigma))
 . $ Let $alpha<0$, define $
-  P_(c,alpha)&=int_(b>=1)|nd b|^4b^(alpha-n)dd(mu_Sigma), \
-  Q_(c,alpha)&=int_(b>=1)|A|^4b^(alpha-n+4)dd(mu_Sigma), \
-  E_(c,alpha)&=int_(b>=1)(|nd log b|^4+|A|^4)b^(alpha-n+4)dd(mu_Sigma)=P_(c,alpha)+Q_(c,alpha)
+  E^G_(c,alpha)&=int_(b>=1)|nd b|^4b^(alpha-n)dd(mu_Sigma), \
+  E^A_(c,alpha)&=int_(b>=1)|A|^4b^(alpha-n+4)dd(mu_Sigma), \
+  E_(c,alpha)&=E^G_(c,alpha)+E^A_(c,alpha)=int_(b>=1)(|nd log b|^4+|A|^4)b^(alpha-n+4)dd(mu_Sigma)
 . $ If we write $
   rho=rho_(c,alpha)=(|A|^2b^2)/abs(nd b)^2, quad dd(mu_(c,alpha))=|nd b|^4b^(alpha-n)dd(mu_Sigma)
 , $ then $
   E_(c,alpha)=int_(b>=1) (1+rho^2) dd(mu_(c,alpha))
-. $ 
+. $ Let $
+  hat(c)=c/(n-2), quad nu=(nd b)/abs(nd b), quad hat(A)=A/abs(A), quad
+  hat(Z)=Hess(b^2)/(2abs(nd b)^2)-g, quad hat(Z)_0=hat(Z)-(hat(c) g)/n, \
+  cal(Q)(phi)=int_Sigma |nd phi|^2-|A|^2phi^2 dd(mu_Sigma), qquad 
+  f_beta=rho^(beta\/4)abs(nd b)b^((alpha+2-n)/2)phi^(1/2)
+. $ We define the following integrands: $
+  I_1&=abs(hat(Z))^2-rho abs(hat(A)nu)^2+(alpha+n-2)hat(Z)(nu,nu)+hat(c)rho(3+2pari(hat(nd abs(A)),nu)), \
+  I_3&=rho abs(hat(nd A))^2-rho^2+(alpha+4-n)rho pari(hat(nd abs(A)),nu), \
+  I_2&=rho lr(pari(hat(A)^2,hat(Z))+(alpha+2-n)abs(hat(A)nu)^2-1/2(alpha+hat(c)rho)), \
+  I_5&=rho lr(pari(hat(nd abs(A)),nu)+1/2(alpha+2+hat(c)rho)), qquad
+  I_7=hat(Z)(nu,nu)+1/2(alpha+hat(c)rho), \
+  I_4&=rho lr(abs(hat(nd A))^2-abs(hat(nd abs(A)))^2)-1/4 (alpha+4-n)^2rho, qquad
+  I_6=rho-bigl(|hat(Z)nu+1/2(alpha+2-n)nu|)^2
+. $ Then $int I_k phi dd(mu_alpha)$ equals $int R_k dd(mu_alpha)$ where $
+  R_1&=-hat(Z)(nu,nu)b phi', qquad R_3=-pari(hat(nd abs(A)),nu)b phi', \
+  R_2&=rho(1/2-abs(hat(A)nu)^2)b phi', qquad
+  R_5=-1/2 rho b phi', qquad R_7=-1/2 b phi', \
+  R_4&=-Q(f_0)+rho lr(1/2 (alpha+4-n)b phi'+(b^2 phi'^2)/(4phi)), \
+  R_6&=-Q(f_2)-1/2 (n-1+hat(c)rho)b phi'-1/2 b^2 phi''+(b^2 phi'^2)/(4phi)
+. $ Note that by letting $phi->b phi'$ in $J_(578)$, and take $beta=0,2$, we have $
+  int_Sigma rho lr(pari(hat(nd abs(A)),nu)b phi'+1/2(alpha+3+hat(c)rho)b phi'+1/2 b^2 phi'')dd(mu_alpha)=0, \
+  int_Sigma lr(hat(Z)(nu,nu)b phi'+1/2(alpha+1+hat(c)rho)b phi'+1/2 b^2 phi'')dd(mu_alpha)=0
+. $ Let $
+  tilde(alpha)=tilde(alpha)_(delta,p)(b):=alpha+b(log phi)'
+. $ Write $tau=tilde(alpha)-alpha$, we have $
+  b phi'=tau phi, quad b^2 phi''=lr(tau^2-tau+b tilde(alpha)')phi, quad (b^2 phi'^2)/phi=tau^2 phi
+  . $ Let $tilde(I)_j$ be $I_j$ with $alpha$ replaced by $tilde(alpha)$. Then we have $ 
+  int tilde(I)_j phi dd(mu_alpha)=0 quad (<=0 "for" j=4,6)
+. $ for all $k$.
 
 #lemma[
   There is a constant $C$ independent of $c$ such that $
@@ -37,6 +65,7 @@ normalized by $G~r^(2-n)$ when $r->0$. Let $b=G^(1/(2-n))$. We have $
   Follows by gradient estimate of elliptic equations and the fact that $|A|<=2$, and $G$ is $C^1$-close to
   $r^(2-n)$ when $r->0$.
 ]
+
 #lemma[
   Let $c_0<c_1$, $0<=theta<=1$, $c_theta=(1-theta)c_0+theta c_1$, then $
     G_(c_0)<=G_(c_1), qquad G_(c_theta)<=G_(c_0)^(1-theta)G_(c_1)^(theta)
@@ -50,12 +79,12 @@ normalized by $G~r^(2-n)$ when $r->0$. Let $b=G^(1/(2-n))$. We have $
 
 #lemma[
  For any $alpha< -2$, $ 
-    P_(0,alpha)<oo 
+    E^G_(0,alpha)<oo 
   . $ 
 ]
 #proof[
   $
-    P_(c,alpha)=int_1^oo lr(int_(b=t)abs(nd b)^3) t^(alpha-n)dd(t)
+    E^G_(c,alpha)=int_1^oo lr(int_(b=t)abs(nd b)^3) t^(alpha-n)dd(t)
     <=int_1^oo lr(t^(1-n)int_(b=t)abs(nd b)) t^(alpha+1)dd(t)
   . $ When $c=0$, the inner bracket is constant. The claim follows from $alpha< -2$.
 ]
@@ -88,14 +117,71 @@ normalized by $G~r^(2-n)$ when $r->0$. Let $b=G^(1/(2-n))$. We have $
 ]
 
 #lemma[
-  $Q_(c,alpha)<oo$ if and only if $P_(c,alpha)<oo$.
-]
-#proof[
-  By SSY, we have $
-    int_Sigma |A|^4phi^4<=C int_Sigma abs(nd phi)^4
-  . $ Let $phi=b^((alpha-n+4)\/4)$
+  If $E_(c,alpha)<oo$, then $
+    int_(b>=1)abs(hat(Z))^2+rho abs(nd A)^2 dd(mu_(alpha))<oo
+  . $ 
 ]
 
+#proof[
+  Consider $
+    K_1&=I_1-2hat(c)I_5-(n-2)I_7>=1/2abs(hat(Z))^2-C(1+rho^2), \ 
+    K_2&=I_3-(alpha+4-n)I_5>=rho abs(nd A)^2-C(1+rho^2)
+  . $ Let $eta_eps (b)$ be a family of smooth cut-off that is supported on $[1/2,2eps^(-1)]$, equals 1 on 
+  $[1,eps^(-1)]$, and $
+    0<=eta_eps<=1, qquad abs(b eta'_eps)+abs(b eta'_eps)^2/eta_eps<=C
+  . $ The right hand side of $int K_i eta_eps dd(mu_alpha)$ are $
+    int_Sigma lr(-hat(Z)(nu,nu)+hat(c)rho+(n-2)/2)eta'_eps dd(mu_alpha), qquad
+    int_Sigma lr(-pari(hat(nd abs(A)),nu)+(alpha+4-n)/2)eta'_eps dd(mu_alpha)
+  . $ By Young's inequality, the $Z$ and $nd abs(A)$ terms are absorbed by quadratic terms on the left.
+  The rest terms are bounded by assumption. Let $eps->0$ we are done.
+]
+
+#lemma[
+  If $E_(c,alpha_0)<oo$, $alpha_0<alpha_1$, let $K(c,alpha)$ be a constant coefficient linear combination 
+  of $I_1~I_7$ and the coefficient of $I_4,I_6$ are non-negative, write $
+    w(b)=(1+delta b)^(alpha_0-alpha_1), qquad tau(b)=b(log w)'=(alpha_0-alpha_1) (delta b)/(1+delta b)
+  . $ Then, $
+    int_(b>=1)K(c,alpha_1+tau)dd(mu_(alpha_1))<=C
+  , $ where $C$ is independent of $delta$.
+] <point-coercivity>
+#proof[
+  Let $eta_eps$ be the same cut-off as above, note that $alpha_1+tau in [alpha_0,alpha_1]$ and $
+    w dd(mu_(alpha_1))<=delta^(alpha_0-alpha_1)dd(mu_(alpha_0))
+  . $ Consider $int K(c,alpha_1+tau)w dd(mu_(alpha_1))$, the remainder terms on RHS are bounded by $
+    lr(1+rho+bigl(|hat(Z)(nu,nu)|,s:#14pt)+rho bigl(|pari(hat(nd abs(A)),nu)|,s:#14pt))
+    lr(abs(b eta'_eps)+abs(b eta'_eps)^2\/eta_eps)w dd(mu_(alpha_1))
+  , $ which is integrable by assumption and the previous lemma. $eta_eps$ is only non-zero on ${1/2<b<1}$
+  and $eps^(-1)<b<2eps^(-1)$. On the inner ring the integral is bounded by $w<=1$, let $eps->0$ we see the
+  integral on the outer ring vanishes. Note that $K(c,alpha_1+tau)$ is also integrable by assumption. Finally
+  let $delta->0$ we are done.
+]
+
+#lemma[
+  For $n>=4$, $E^A_(c,alpha)<oo$ if and only if $E^G_(c,alpha)<oo$.
+]
+#proof[
+  Let $
+    K_1&=I_1-2hat(c)I_5-(n-2)I_7>=-alpha dot.c (n-1)/(4n)lr(alpha+(2n(n-2))/(n-1))-C(rho+rho^2), \ 
+    K_3&=(n+2)I_4-I_3>=1/2 rho^2-2(alpha-2)^4
+  . $ Apply @point-coercivity to $K_1$ and $K_3$ we are done.
+]
+
+#lemma(name:"Interpolation")[
+  For $n>=4$, if $E_(c_j,alpha_j)<oo$ for $j=0,1$, let $
+    c_theta=(1-theta)c_0+theta c_1,qquad 1/(n-4-alpha_theta)=(1-theta)/(n-4-alpha_0)+theta/(n-4-alpha_1)
+  , $ then $E_(c_theta,alpha_theta)<oo$.
+] <interpolation>
+#proof[
+  Only need to prove $E^A_(c_theta,alpha_theta)<oo$. We have $
+    E^A_(c_theta,alpha_theta)&=int_(b>=1)abs(A)^4 b_theta^(alpha_theta+4-n)dd(mu_Sigma)
+    <=int_(b>=1)abs(A)^4 (b_0^(1-theta)b_1^theta)^(alpha_theta+4-n)dd(mu_Sigma) \
+    &<=lr(int_(b>=1)|A|^4 b_0^(alpha_0+4-n))^((1-theta)(n-4-alpha_theta)/(n-4-alpha_0))
+    lr(int_(b>=1)|A|^4 b_1^(alpha_1+4-n))^(theta (n-4-alpha_theta)/(n-4-alpha_1)) \
+    &<oo
+  . $ 
+]
+
+#ignore[
 #lemma(name: "Coercivity")[
   For a non-negative $f in C^0 [1,oo)$, let $ 
     cal(M)_alpha (f)=int_1^oo f(r)r^(alpha-1)dd(r)
@@ -119,48 +205,34 @@ normalized by $G~r^(2-n)$ when $r->0$. Let $b=G^(1/(2-n))$. We have $
   . $ For $h^4<=(C')^(-1)<(100C)^(-1)$ the second term on the right is absorbed by the left. Finally let
   $delta->0$ we get $cal(M)_(alpha+4h)(f)<oo$.
 ]
-
-#lemma(name:"Improved Coercivity")[
-  
 ]
 
+#lemma(name:"Improved Coercivity")[
+  Suppose $Gamma:[0,1]->[0,1)times [-n,0)$ is a continuous path, and for any $(c_0,alpha_0) in Gamma$ there
+  is a linear combination such that for $c=c_0$, $0<=alpha-alpha_0<=delta(alpha_0)$, $
+    K=sum_(j=1)^7 lambda_j I_j>=C(1+rho^2), qquad lambda_4,lambda_6>=0. qquad "(Coercivity inequality)"
+  $ Assume $E_(c,alpha)<oo$ at $Gamma(0)$, then $E_(c,alpha)<oo$ along $Gamma$.
+]
+#proof[
+  By compactness, there is a universal $delta_1>0$ such that the coercivity inequality holds for
+  $(c_0,alpha_0+delta)$, $0<=delta<=delta_1$, for each $(c_0,alpha_0)in Gamma$. Apply @point-coercivity to $K$,
+  we have $E_(c_0,alpha_0+delta_1)<oo$. Apply @interpolation to $(c_0,alpha_0+delta_1)$ and $(c,-n)$, we see
+  that there is a neighborhood of $(c_0,alpha_0)$ that $E_(c,alpha)<oo$, with universal size. Bootstrap from 
+  $Gamma(0)$ we are done.
+]
+
+#ignore[
 #pagebreak()
-Let $hat(c)&=c/(n-2)$, then $
-  I_1&=abs(hat(Z))^2-rho abs(hat(A)nu)^2+(alpha+n-2)hat(Z)(nu,nu)+hat(c)rho(3+2pari(hat(nd abs(A)),nu)), \
-  I_3&=rho abs(hat(nd A))^2-rho^2+(alpha+4-n)rho pari(hat(nd abs(A)),nu), \
-  I_2&=rho lr(pari(hat(A)^2,hat(Z))+(alpha+2-n)abs(hat(A)nu)^2-alpha/2-(hat(c)rho)/2), \
-  I_5&=rho lr(pari(hat(nd abs(A)),nu)+1/2(alpha+2+hat(c)rho)), qquad
-  I_7=hat(Z)(nu,nu)+1/2(alpha+hat(c)rho), \
-  I_4&=rho lr(abs(hat(nd A))^2-abs(hat(nd abs(A)))^2)-1/4 (alpha+4-n)^2rho, qquad
-  I_6=rho-bigl(|hat(Z)nu+1/2(alpha+2-n)nu|)^2, \
+$
   rho^(-beta\/2)J_1^((beta))&=
   abs(hat(Z))^2-rho abs(hat(A)nu)^2+beta lr(pari(hat(nd abs(A)),hat(Z)nu)-abs(hat(Z)nu)^2)
   +(alpha+beta+n-2)hat(Z)(nu,nu)+hat(c)rho(3+2pari(hat(nd abs(A)),nu)), \
   rho^(-beta\/2)J_3^((beta))&=
   abs(hat(nd A))^2-rho+(2-beta)lr(pari(hat(nd abs(A)),hat(Z)nu)-abs(hat(nd abs(A)))^2)
   +(alpha+beta+2-n)pari(hat(nd abs(A)),nu), \
-  rho^(-beta\/2)J_(578)^((beta))&=beta pari(hat(nd abs(A)),nu)+(2-beta)hat(Z)(nu,nu)+alpha+beta+hat(c)rho
-. $ And $int I_k phi dd(mu_alpha)$ equals $int R_k dd(mu_alpha)$ where $
-  R_1&=1/2 lr((alpha+1+hat(c)rho)b phi'+b^2 phi''), qquad
-  R_3=1/2 rho lr((alpha+3+hat(c)rho)b phi'+b^2 phi''), \
-  R_2&=rho(1/2-abs(hat(A)nu)^2)b phi', qquad
-  R_5=-1/2 rho b phi', qquad R_7=-1/2 b phi', \
-  R_4&=rho lr(1/2 (alpha+4-n)b phi'+(b^2 phi'^2)/(4phi)), qquad
-  R_6=-1/2 (n-1+hat(c)rho)b phi'-1/2 b^2 phi''+(b^2 phi'^2)/(4phi), \
+  rho^(-beta\/2)J_(578)^((beta))&=beta pari(hat(nd abs(A)),nu)+(2-beta)hat(Z)(nu,nu)+alpha+beta+hat(c)rho \
   S_1^((beta))&=-rho^(beta\/2)hat(Z)(nu,nu)b phi', qquad
   S_3^((beta))=-rho^(beta\/2)pari(hat(nd abs(A)),nu)b phi', qquad
   S_(578)^((beta))=-rho^(beta\/2)b phi'
-. $ Note that by letting $phi->b phi'$ in $J_(578)$, and take $beta=0,2$, we have $
-  int_Sigma rho lr(pari(hat(nd abs(A)),nu)b phi'+1/2(alpha+3+hat(c)rho)b phi'+1/2 b^2 phi'')dd(mu_alpha)=0, \
-  int_Sigma lr(hat(Z)(nu,nu)b phi'+1/2(alpha+1+hat(c)rho)b phi'+1/2 b^2 phi'')dd(mu_alpha)=0
-. $ Let $
-  tilde(alpha)=tilde(alpha)_(delta,p)(b):=alpha+b(log phi)'
-. $ Write $tau=tilde(alpha)-alpha$, we have $
-  b phi'=tau phi, quad b^2 phi''=lr(tau^2-tau+b tilde(alpha)')phi, quad (b^2 phi'^2)/phi=tau^2 phi
-. $ Replace $alpha$ by $tilde(alpha)$ in all $I$'s and $J$'s, we have $int tilde(I)_k phi
-dd(mu_alpha)(="or"<=)0$ for all $k$.
-
-Take $phi=(1+delta b^p)^(-(alpha+n)/p)$, then $
-  tilde(alpha)=alpha-(alpha+n)(delta b^p)/(1+delta b^p), quad 
-  b tilde(alpha)'=-p(alpha+n)(delta b^p)/(1+delta b^p)^2
 . $ 
+]
